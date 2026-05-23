@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nayene Espindola — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f2ee;
+      --dark:  #1a1a1a;
+      --mid:   #666;
+      --light: #aaa;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ── HEADER ── */
+    header {
+      text-align: center;
+      padding: 56px 20px 44px;
+    }
+    header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    header .subtitle {
+      margin-top: 10px;
+      font-size: .7rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+    .header-stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(0,0,0,.08);
+      flex-wrap: wrap;
+    }
+    .hstat {
+      padding: 0 28px;
+      border-right: 1px solid rgba(0,0,0,.08);
+      text-align: center;
+    }
+    .hstat:last-child { border-right: none; }
+    .polaroid-cta {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 11px 30px;
+      border: 1px solid rgba(0,0,0,.18);
+      font-family: 'Inter', sans-serif;
+      font-size: .6rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--dark);
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .polaroid-cta:hover {
+      background: var(--dark);
+      color: var(--cream);
+    }
+    .hstat span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 300;
+      line-height: 1;
+    }
+    .hstat label {
+      display: block;
+      margin-top: 5px;
+      font-size: .55rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--light);
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      text-align: center;
+      padding: 52px 20px 24px;
+    }
+    .section-label h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3.5vw, 2rem);
+      font-weight: 300;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .section-label small {
+      display: block;
+      margin-top: 6px;
+      font-size: .62rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--light);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 300px 300px;
+      gap: 5px;
+      padding: 0 30px 60px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-main { grid-row: 1 / 3; }
+    .hero-item {
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .hero-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+      transition: transform .6s ease;
+    }
+    .hero-item:hover img { transform: scale(1.04); }
+
+    /* ── ENSAIO NAV ── */
+    .ensaios-nav {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      padding: 0 30px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .nav-card {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 2/3;
+      display: block;
+      text-decoration: none;
+    }
+    .nav-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s ease;
+    }
+    .nav-card:hover img { transform: scale(1.06); }
+    .nav-card-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 50px 16px 18px;
+      background: linear-gradient(transparent, rgba(0,0,0,.65));
+      color: #fff;
+    }
+    .nav-card-info span {
+      display: block;
+      font-size: .58rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      opacity: .75;
+    }
+    .nav-card-info strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      letter-spacing: .05em;
+      margin-top: 3px;
+    }
+
+    /* ── ENSAIO SECTION ── */
+    .ensaio {
+      max-width: 1200px;
+      margin: 0 auto 80px;
+      padding: 0 30px;
+    }
+    .ensaio-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(0,0,0,.08);
+    }
+    .ensaio-num {
+      display: block;
+      font-size: .6rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--light);
+      margin-bottom: 3px;
+    }
+    .ensaio-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 300;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .filter-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .filter-btn {
+      border: 1px solid rgba(0,0,0,.18);
+      background: transparent;
+      padding: 6px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: .6rem;
+      font-weight: 400;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: var(--dark);
+      transition: background .2s, color .2s, border-color .2s;
+    }
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--dark);
+      color: var(--cream);
+      border-color: var(--dark);
+    }
+
+    /* ── PHOTO GRID ── */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .photo-item {
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .photo-item.hidden { display: none; }
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .photo-item:hover img { transform: scale(1.04); }
+
+    /* ── SOBRE ── */
+    #sobre {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 70px 30px 80px;
+      text-align: center;
+      border-top: 1px solid rgba(0,0,0,.08);
+    }
+    #sobre h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 300;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    #sobre .bio {
+      font-size: .88rem;
+      line-height: 2;
+      color: var(--mid);
+    }
+    .agency-tag {
+      display: inline-block;
+      margin-top: 28px;
+      font-size: .62rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--mid);
+      border: 1px solid rgba(0,0,0,.15);
+      padding: 8px 20px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid rgba(0,0,0,.08);
+      font-size: .6rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--light);
+    }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.95);
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #lightbox.open { display: flex; }
+    #lb-img {
+      max-width: 90vw;
+      max-height: 90vh;
+      object-fit: contain;
+      user-select: none;
+    }
+    .lb-close {
+      position: absolute;
+      top: 18px; right: 26px;
+      background: none; border: none;
+      color: #fff;
+      font-size: 2.2rem;
+      cursor: pointer;
+      opacity: .6;
+      line-height: 1;
+      transition: opacity .2s;
+    }
+    .lb-close:hover { opacity: 1; }
+    .lb-arrow {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      background: none; border: none;
+      color: #fff;
+      font-size: 2.5rem;
+      cursor: pointer;
+      padding: 20px;
+      opacity: .45;
+      transition: opacity .2s;
+    }
+    .lb-arrow:hover { opacity: 1; }
+    .lb-prev { left: 6px; }
+    .lb-next { right: 6px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .ensaios-nav { grid-template-columns: repeat(2, 1fr); }
+      .hstat { padding: 0 16px; }
+    }
+    @media (max-width: 700px) {
+      .hero {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 140px 140px;
+        padding: 0 12px 40px;
+      }
+      .hero-main { grid-row: 1; grid-column: 1 / 3; }
+      .ensaios-nav { padding: 0 12px 50px; }
+      .ensaio { padding: 0 12px; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .ensaio-header { flex-direction: column; align-items: flex-start; }
+      header { padding: 40px 20px 30px; }
+      .hstat { padding: 0 12px; margin-bottom: 12px; }
+      .header-stats { gap: 0; row-gap: 16px; }
+    }
+    /* ── ENSAIOS FIXED NAV ── */
+    #ensaios-fixed-nav {
+      position: fixed;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+    }
+    #ensaios-fixed-nav.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .efn-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--dark);
+    }
+    .efn-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--cream);
+      border: 1px solid rgba(0,0,0,.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .6rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      letter-spacing: .04em;
+      transition: background .2s, color .2s;
+      flex-shrink: 0;
+    }
+    .efn-label {
+      font-size: .6rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--mid);
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition: opacity .2s, transform .2s;
+      pointer-events: none;
+    }
+    .efn-item:hover .efn-dot,
+    .efn-item.active .efn-dot {
+      background: var(--dark);
+      color: var(--cream);
+      border-color: var(--dark);
+    }
+    .efn-item:hover .efn-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    @media (max-width: 600px) {
+      #ensaios-fixed-nav { display: none; }
+    }
+
+    /* ── POLAROID ── */
+    #polaroid-section {
+      padding: 60px 20px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--cream);
+    }
+    #polaroid-section > .section-label { padding-top: 0; }
+    .polaroid-card {
+      background: #fff;
+      padding: 20px 20px 28px;
+      box-shadow: 0 3px 24px rgba(0,0,0,.11);
+      max-width: 580px;
+      width: 100%;
+    }
+    .polaroid-contact {
+      text-align: center;
+      font-size: .6rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--dark);
+      margin-bottom: 14px;
+    }
+    .polaroid-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .polaroid-photos .pp {
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background-color: #ddd;
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+    }
+    .polaroid-name {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.7rem, 5vw, 2.7rem);
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      margin-top: 18px;
+      line-height: 1;
+    }
+    .polaroid-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(0,0,0,.08);
+    }
+    .pst {
+      padding: 0 13px;
+      text-align: center;
+      border-right: 1px solid rgba(0,0,0,.09);
+    }
+    .pst:last-child { border-right: none; }
+    .pst-label {
+      display: block;
+      font-size: .5rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--dark);
+    }
+    .pst-val {
+      display: block;
+      font-size: .53rem;
+      letter-spacing: .06em;
+      color: var(--mid);
+      margin-top: 3px;
+    }
+    .polaroid-dl {
+      display: block;
+      margin: 22px auto 0;
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      padding: 13px 38px;
+      font-family: 'Inter', sans-serif;
+      font-size: .65rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .polaroid-dl:hover { opacity: .72; }
+
+    /* ── BACK TO TOP ── */
+    #back-to-top {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 44px;
+      height: 44px;
+      background: var(--dark);
+      color: var(--cream);
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .3s;
+      z-index: 999;
+    }
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #back-to-top svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <h1>Nayene Espindola</h1>
+  <p class="subtitle">Model Portfolio</p>
+  <div class="header-stats">
+    <div class="hstat"><span>1,62</span><label>Altura</label></div>
+    <div class="hstat"><span>38</span><label>Manequim</label></div>
+    <div class="hstat"><span>36</span><label>Sapato</label></div>
+    <div class="hstat"><span>91</span><label>Busto</label></div>
+    <div class="hstat"><span>70</span><label>Cintura</label></div>
+    <div class="hstat"><span>100</span><label>Quadril</label></div>
+    <div class="hstat"><span>24</span><label>Anos</label></div>
+    <div class="hstat"><span>SP</span><label>Local</label></div>
+  </div>
+  <a href="#polaroid-section" class="polaroid-cta">Ver Polaroid Model ↓</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-item hero-main" data-src="photos/5.JPG">
+    <img src="photos/5.JPG" alt="Nayene Espindola" style="object-position: center top;">
+  </div>
+  <div class="hero-item" data-src="photos/IMG_2400.JPG">
+    <img src="photos/IMG_2400.JPG" alt="Nayene Espindola" style="object-position: center top;">
+  </div>
+  <div class="hero-item" data-src="photos/destaque_IMG_2395.JPG">
+    <img src="photos/destaque_IMG_2395.JPG" alt="Nayene Espindola" style="object-position: 88% 5%;">
+  </div>
+  <div class="hero-item" data-src="photos/destaque_IMG_2766.JPG">
+    <img src="photos/destaque_IMG_2766.JPG" alt="Nayene Espindola" style="object-position: 80% 5%;">
+  </div>
+  <div class="hero-item" data-src="photos/destaque_IMG_2815.JPG">
+    <img src="photos/destaque_IMG_2815.JPG" alt="Nayene Espindola" style="object-position: 80% 15%;">
+  </div>
+</section>
+
+<!-- ENSAIOS NAV -->
+<div class="section-label">
+  <h2>Ensaios</h2>
+  <small>Clique para navegar</small>
+</div>
+<nav class="ensaios-nav">
+  <a href="#ensaio-01" class="nav-card">
+    <img src="photos/IMG_2784.JPG" alt="Book Vogue 1">
+    <div class="nav-card-info">
+      <span>01</span>
+      <strong>Book Vogue 1</strong>
+    </div>
+  </a>
+  <a href="#ensaio-02" class="nav-card">
+    <img src="photos/ANAYENE.JPG" alt="Book Vogue 2">
+    <div class="nav-card-info">
+      <span>02</span>
+      <strong>Book Vogue 2</strong>
+    </div>
+  </a>
+  <a href="#ensaio-03" class="nav-card">
+    <img src="photos/IMG_0608.JPG" alt="Ensaio Gestante">
+    <div class="nav-card-info">
+      <span>03</span>
+      <strong>Ensaio Gestante</strong>
+    </div>
+  </a>
+  <a href="#ensaio-06" class="nav-card">
+    <img src="photos/DJI_0691.jpeg" alt="Ensaio Drone Ilha">
+    <div class="nav-card-info">
+      <span>04</span>
+      <strong>Drone Ilha</strong>
+    </div>
+  </a>
+  <a href="#ensaio-04" class="nav-card">
+    <img src="photos/home_IMG_2806.JPG" alt="Ensaio Home">
+    <div class="nav-card-info">
+      <span>05</span>
+      <strong>Ensaio Home</strong>
+    </div>
+  </a>
+  <a href="#ensaio-05" class="nav-card">
+    <img src="photos/IMG_6073.jpg" alt="Ensaio Cabo Frio - RJ">
+    <div class="nav-card-info">
+      <span>06</span>
+      <strong>Cabo Frio - RJ</strong>
+    </div>
+  </a>
+  <a href="#ensaio-07" class="nav-card">
+    <img src="photos/arraial_IMG_9975.jpg" alt="Arraial do Cabo - RJ">
+    <div class="nav-card-info">
+      <span>07</span>
+      <strong>Arraial do Cabo</strong>
+    </div>
+  </a>
+</nav>
+
+<!-- ENSAIO 01 — BOOK VOGUE 1 -->
+<section id="ensaio-01" class="ensaio">
+  <div class="ensaio-header">
+    <div>
+      <span class="ensaio-num">Ensaio 01</span>
+      <h2 class="ensaio-title">Book Vogue 1</h2>
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filtrar('grid-01', 'todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrar('grid-01', 'perfil', this)">Perfil</button>
+      <button class="filter-btn" onclick="filtrar('grid-01', 'corpo', this)">Corpo Todo</button>
+    </div>
+  </div>
+  <div class="photo-grid" id="grid-01">
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2759.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2766.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2767.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2768.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2774.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2784.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2785.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2786.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2792.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2793.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2795.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2798.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2799.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2801.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2804.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2805.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2808.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2809.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2811.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2815.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2816.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2825.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2828.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2832.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2833.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2834.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2835.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2837.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2838.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2842.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2843.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/9.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/12.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/7.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/8.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2848.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2851.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2853.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2856.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2858.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2860.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2861.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2862.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2865.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2866.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2867.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2869.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2874.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2876.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2878.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/WhatsApp Image 2026-05-22 at 22.09.58.jpeg" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/WhatsApp Image 2026-05-22 at 22.09.58 (1).jpeg" alt=""></div>
+  </div>
+</section>
+
+<!-- ENSAIO 02 — BOOK VOGUE 2 -->
+<section id="ensaio-02" class="ensaio">
+  <div class="ensaio-header">
+    <div>
+      <span class="ensaio-num">Ensaio 02</span>
+      <h2 class="ensaio-title">Book Vogue 2</h2>
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filtrar('grid-02', 'todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrar('grid-02', 'perfil', this)">Perfil</button>
+      <button class="filter-btn" onclick="filtrar('grid-02', 'corpo', this)">Corpo Todo</button>
+    </div>
+  </div>
+  <div class="photo-grid" id="grid-02">
+    <div class="photo-item" data-tipo="perfil"><img src="photos/3.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/4.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/5.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/6.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/ANAYENE.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2332.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2333.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2341.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2345.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2351.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2352.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2353.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2355.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2356.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2359.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2360.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2367.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2372.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2380.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2387.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2388.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2389.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2390.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2391.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2392.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2395.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2397.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2400.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2401.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2404.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="perfil"><img src="photos/IMG_2406.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2410.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2416.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2417.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2422.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2425.JPG" alt=""></div>
+    <div class="photo-item" data-tipo="corpo"><img src="photos/IMG_2426.JPG" alt=""></div>
+  </div>
+</section>
+
+<!-- ENSAIO 03 — GESTANTE (placeholder) -->
+<section id="ensaio-03" class="ensaio">
+  <div class="ensaio-header">
+    <div>
+      <span class="ensaio-num">Ensaio 03</span>
+      <h2 class="ensaio-title">Ensaio Gestante</h2>
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filtrar('grid-03', 'todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrar('grid-03', 'perfil', this)">Perfil</button>
+      <button class="filter-btn" onclick="filtrar('grid-03', 'corpo', this)">Corpo Todo</button>
+    </div>
+  </div>
+  <div class="photo-grid" id="grid-03">
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/DSC_2709.JPEG', this)"><img src="photos/DSC_2709.JPEG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/DSC_2926.JPEG', this)"><img src="photos/DSC_2926.JPEG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/DSC_2929.jpg', this)"><img src="photos/DSC_2929.jpg" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0603.JPG', this)"><img src="photos/IMG_0603.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0604.JPG', this)"><img src="photos/IMG_0604.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_0606.JPG', this)"><img src="photos/IMG_0606.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0607.JPG', this)"><img src="photos/IMG_0607.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0608.JPG', this)"><img src="photos/IMG_0608.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0609.JPG', this)"><img src="photos/IMG_0609.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_0610.JPG', this)"><img src="photos/IMG_0610.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0611.JPG', this)"><img src="photos/IMG_0611.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0612.JPG', this)"><img src="photos/IMG_0612.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0613.JPG', this)"><img src="photos/IMG_0613.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_0614.JPG', this)"><img src="photos/IMG_0614.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0615.JPG', this)"><img src="photos/IMG_0615.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0616.JPG', this)"><img src="photos/IMG_0616.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0618.JPG', this)"><img src="photos/IMG_0618.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0619.JPG', this)"><img src="photos/IMG_0619.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_0620.JPG', this)"><img src="photos/IMG_0620.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0621.JPG', this)"><img src="photos/IMG_0621.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_0624.JPG', this)"><img src="photos/IMG_0624.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0625.JPG', this)"><img src="photos/IMG_0625.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0626.JPG', this)"><img src="photos/IMG_0626.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0627.JPG', this)"><img src="photos/IMG_0627.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0628.JPG', this)"><img src="photos/IMG_0628.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_0629.JPG', this)"><img src="photos/IMG_0629.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0630.JPG', this)"><img src="photos/IMG_0630.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_0694.JPG', this)"><img src="photos/IMG_0694.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0697.JPG', this)"><img src="photos/IMG_0697.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_0708.JPG', this)"><img src="photos/IMG_0708.JPG" alt="Ensaio Gestante" loading="lazy"></div>
+  </div>
+</section>
+<!-- ENSAIO 06 — DRONE ILHA -->
+<section id="ensaio-06" class="ensaio">
+  <div class="ensaio-header">
+    <div>
+      <span class="ensaio-num">Ensaio 04</span>
+      <h2 class="ensaio-title">Drone Ilha</h2>
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filtrar('grid-06', 'todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrar('grid-06', 'perfil', this)">Perfil</button>
+      <button class="filter-btn" onclick="filtrar('grid-06', 'corpo', this)">Corpo Todo</button>
+    </div>
+  </div>
+  <div class="photo-grid" id="grid-06">
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/DJI_0691.jpeg', this)"><img src="photos/DJI_0691.jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_3715.JPG', this)"><img src="photos/IMG_3715.JPG" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_3717.JPG', this)"><img src="photos/IMG_3717.JPG" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_3724.JPG', this)"><img src="photos/IMG_3724.JPG" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_3726.JPG', this)"><img src="photos/IMG_3726.JPG" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_3727.JPG', this)"><img src="photos/IMG_3727.JPG" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_3728.JPG', this)"><img src="photos/IMG_3728.JPG" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_3729.JPG', this)"><img src="photos/IMG_3729.JPG" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_9945.jpg', this)"><img src="photos/IMG_9945.jpg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_9946.jpg', this)"><img src="photos/IMG_9946.jpg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_9949.jpg', this)"><img src="photos/IMG_9949.jpg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_9964.jpeg', this)"><img src="photos/IMG_9964.jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_9973.jpg', this)"><img src="photos/IMG_9973.jpg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_9975.jpg', this)"><img src="photos/IMG_9975.jpg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_9976.jpg', this)"><img src="photos/IMG_9976.jpg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_9985.jpg', this)"><img src="photos/IMG_9985.jpg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_9996.jpg', this)"><img src="photos/IMG_9996.jpg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_9998.jpg', this)"><img src="photos/IMG_9998.jpg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(1).jpeg', this)"><img src="photos/NAY%20(1).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(3).jpeg', this)"><img src="photos/NAY%20(3).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(5).jpeg', this)"><img src="photos/NAY%20(5).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(6).jpeg', this)"><img src="photos/NAY%20(6).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(7).jpeg', this)"><img src="photos/NAY%20(7).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(8).jpeg', this)"><img src="photos/NAY%20(8).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(10).jpeg', this)"><img src="photos/NAY%20(10).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(12).jpeg', this)"><img src="photos/NAY%20(12).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(12).jpg', this)"><img src="photos/NAY%20(12).jpg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(14).jpeg', this)"><img src="photos/NAY%20(14).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(21).jpeg', this)"><img src="photos/NAY%20(21).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(22).jpeg', this)"><img src="photos/NAY%20(22).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(24).jpeg', this)"><img src="photos/NAY%20(24).jpeg" alt="Drone Ilha" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/NAY%20(30).jpeg', this)"><img src="photos/NAY%20(30).jpeg" alt="Drone Ilha" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ENSAIO 04 — HOME (placeholder) -->
+<section id="ensaio-04" class="ensaio">
+  <div class="ensaio-header">
+    <div>
+      <span class="ensaio-num">Ensaio 05</span>
+      <h2 class="ensaio-title">Ensaio Home</h2>
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filtrar('grid-04', 'todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrar('grid-04', 'perfil', this)">Perfil</button>
+      <button class="filter-btn" onclick="filtrar('grid-04', 'corpo', this)">Corpo Todo</button>
+    </div>
+  </div>
+  <div class="photo-grid" id="grid-04">
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/home_IMG_2806.JPG', this)"><img src="photos/home_IMG_2806.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/home_IMG_2809.JPG', this)"><img src="photos/home_IMG_2809.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/home_IMG_2810.JPG', this)"><img src="photos/home_IMG_2810.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/home_IMG_2811.JPG', this)"><img src="photos/home_IMG_2811.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/home_IMG_2812.JPG', this)"><img src="photos/home_IMG_2812.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/home_IMG_2813.JPG', this)"><img src="photos/home_IMG_2813.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/home_IMG_2814.JPG', this)"><img src="photos/home_IMG_2814.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/home_IMG_2815.JPG', this)"><img src="photos/home_IMG_2815.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/home_IMG_2816.JPG', this)"><img src="photos/home_IMG_2816.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/home_IMG_2819.JPG', this)"><img src="photos/home_IMG_2819.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/home_IMG_2820.JPG', this)"><img src="photos/home_IMG_2820.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/home_IMG_2821.JPG', this)"><img src="photos/home_IMG_2821.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/home_IMG_2822.JPG', this)"><img src="photos/home_IMG_2822.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/home_IMG_2823.JPG', this)"><img src="photos/home_IMG_2823.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/home_IMG_2824.JPG', this)"><img src="photos/home_IMG_2824.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/home_IMG_2825.JPG', this)"><img src="photos/home_IMG_2825.JPG" alt="Ensaio Home" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/home_IMG_2827.JPG', this)"><img src="photos/home_IMG_2827.JPG" alt="Ensaio Home" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- ENSAIO 05 — CABO FRIO - RJ -->
+<section id="ensaio-05" class="ensaio">
+  <div class="ensaio-header">
+    <div>
+      <span class="ensaio-num">Ensaio 06</span>
+      <h2 class="ensaio-title">Cabo Frio - RJ</h2>
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filtrar('grid-05', 'todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrar('grid-05', 'perfil', this)">Perfil</button>
+      <button class="filter-btn" onclick="filtrar('grid-05', 'corpo', this)">Corpo Todo</button>
+    </div>
+  </div>
+  <div class="photo-grid" id="grid-05">
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5070.jpg', this)"><img src="photos/IMG_5070.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_5082.jpg', this)"><img src="photos/IMG_5082.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5447.jpg', this)"><img src="photos/IMG_5447.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5450.jpg', this)"><img src="photos/IMG_5450.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5451.jpg', this)"><img src="photos/IMG_5451.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5454.jpg', this)"><img src="photos/IMG_5454.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5456.jpg', this)"><img src="photos/IMG_5456.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5464.jpg', this)"><img src="photos/IMG_5464.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5528.jpg', this)"><img src="photos/IMG_5528.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_5555.jpg', this)"><img src="photos/IMG_5555.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5772.jpg', this)"><img src="photos/IMG_5772.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5791.jpg', this)"><img src="photos/IMG_5791.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_5799.jpg', this)"><img src="photos/IMG_5799.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_5924.jpg', this)"><img src="photos/IMG_5924.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_5928.jpg', this)"><img src="photos/IMG_5928.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_5930.jpg', this)"><img src="photos/IMG_5930.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_6031.jpg', this)"><img src="photos/IMG_6031.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_6033.jpg', this)"><img src="photos/IMG_6033.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_6034.jpg', this)"><img src="photos/IMG_6034.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_6060.jpg', this)"><img src="photos/IMG_6060.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_6062.jpg', this)"><img src="photos/IMG_6062.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_6073.jpg', this)"><img src="photos/IMG_6073.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_6075.jpg', this)"><img src="photos/IMG_6075.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_6078.jpg', this)"><img src="photos/IMG_6078.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_6114.jpg', this)"><img src="photos/IMG_6114.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_6117.jpg', this)"><img src="photos/IMG_6117.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_6128.jpg', this)"><img src="photos/IMG_6128.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_6130.jpg', this)"><img src="photos/IMG_6130.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/IMG_6396.jpg', this)"><img src="photos/IMG_6396.jpg" alt="Cabo Frio" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/IMG_6402.jpg', this)"><img src="photos/IMG_6402.jpg" alt="Cabo Frio" loading="lazy"></div>
+  </div>
+</section>
+
+
+<!-- ENSAIO 07 — ARRAIAL DO CABO - RJ -->
+<section id="ensaio-07" class="ensaio">
+  <div class="ensaio-header">
+    <div>
+      <span class="ensaio-num">Ensaio 07</span>
+      <h2 class="ensaio-title">Arraial do Cabo - RJ</h2>
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filtrar('grid-07', 'todos', this)">Todos</button>
+      <button class="filter-btn" onclick="filtrar('grid-07', 'perfil', this)">Perfil</button>
+      <button class="filter-btn" onclick="filtrar('grid-07', 'corpo', this)">Corpo Todo</button>
+    </div>
+  </div>
+  <div class="photo-grid" id="grid-07">
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_e32d32a9.jpg', this)"><img src="photos/arraial_e32d32a9.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_6c60c4ac.jpg', this)"><img src="photos/arraial_6c60c4ac.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_76d99497.jpg', this)"><img src="photos/arraial_76d99497.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/arraial_746d5ccb.jpg', this)"><img src="photos/arraial_746d5ccb.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_2361A0BE.jpg', this)"><img src="photos/arraial_2361A0BE.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_B93F5A5F.jpg', this)"><img src="photos/arraial_B93F5A5F.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_B4563C3B.jpg', this)"><img src="photos/arraial_B4563C3B.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_0001.jpg', this)"><img src="photos/arraial_IMG_0001.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_0132.jpg', this)"><img src="photos/arraial_IMG_0132.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_0189.jpg', this)"><img src="photos/arraial_IMG_0189.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_0208.jpg', this)"><img src="photos/arraial_IMG_0208.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_0442_jpg.jpg', this)"><img src="photos/arraial_IMG_0442_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_0637_jpg.jpg', this)"><img src="photos/arraial_IMG_0637_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_0747.jpg', this)"><img src="photos/arraial_IMG_0747.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_0786_jpg.jpg', this)"><img src="photos/arraial_IMG_0786_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_0902_jpg.jpg', this)"><img src="photos/arraial_IMG_0902_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1184_jpg.jpg', this)"><img src="photos/arraial_IMG_1184_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1200_jpg.jpg', this)"><img src="photos/arraial_IMG_1200_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1290_jpg.jpg', this)"><img src="photos/arraial_IMG_1290_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1316_jpg.jpg', this)"><img src="photos/arraial_IMG_1316_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1347_jpg.jpg', this)"><img src="photos/arraial_IMG_1347_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1356_jpg.jpg', this)"><img src="photos/arraial_IMG_1356_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1377_jpg.jpg', this)"><img src="photos/arraial_IMG_1377_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1490_jpg.jpg', this)"><img src="photos/arraial_IMG_1490_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1501_jpg.jpg', this)"><img src="photos/arraial_IMG_1501_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1513_jpg.jpg', this)"><img src="photos/arraial_IMG_1513_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_1541_jpg.jpg', this)"><img src="photos/arraial_IMG_1541_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2007_jpg.jpg', this)"><img src="photos/arraial_IMG_2007_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2014_jpg.jpg', this)"><img src="photos/arraial_IMG_2014_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2023_jpg.jpg', this)"><img src="photos/arraial_IMG_2023_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2029_jpg.jpg', this)"><img src="photos/arraial_IMG_2029_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2031_jpg.jpg', this)"><img src="photos/arraial_IMG_2031_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2033_jpg.jpg', this)"><img src="photos/arraial_IMG_2033_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2044_jpg.jpg', this)"><img src="photos/arraial_IMG_2044_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2048_jpg.jpg', this)"><img src="photos/arraial_IMG_2048_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2058_jpg.jpg', this)"><img src="photos/arraial_IMG_2058_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2059_jpg.jpg', this)"><img src="photos/arraial_IMG_2059_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2064_jpg.jpg', this)"><img src="photos/arraial_IMG_2064_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2070_jpg.jpg', this)"><img src="photos/arraial_IMG_2070_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2023_04_16-15_35_46_2600_91836AE4.jpg', this)"><img src="photos/arraial_IMG_2023_04_16-15_35_46_2600_91836AE4.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2023_04_16-15_35_53_4100_8A9B4FB7.jpg', this)"><img src="photos/arraial_IMG_2023_04_16-15_35_53_4100_8A9B4FB7.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_2023_04_16-15_39_09_3210_7715AF4F.jpg', this)"><img src="photos/arraial_IMG_2023_04_16-15_39_09_3210_7715AF4F.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="perfil" onclick="lbOpen('photos/arraial_IMG_9975.jpg', this)"><img src="photos/arraial_IMG_9975.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_9978_jpg.jpg', this)"><img src="photos/arraial_IMG_9978_jpg.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_IMG_9981.jpg', this)"><img src="photos/arraial_IMG_9981.jpg" alt="Arraial do Cabo" loading="lazy"></div>
+    <div class="photo-item" data-tipo="corpo" onclick="lbOpen('photos/arraial_NAY%20(10).jpeg', this)"><img src="photos/arraial_NAY%20(10).jpeg" alt="Arraial do Cabo" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <h2>Sobre</h2>
+  <p class="bio">Nayene, de Itapevi — São Paulo. Analista na Nubank e modelo pela Agência Vogue.</p>
+  <span class="agency-tag">Agenciada pela Agência Vogue</span>
+</section>
+
+<!-- POLAROID -->
+<section id="polaroid-section">
+  <div class="section-label">
+    <h2>Polaroid</h2>
+    <small>Model Card</small>
+  </div>
+  <div id="polaroid-card" class="polaroid-card">
+    <p class="polaroid-contact">nayene.creator@gmail.com</p>
+    <div class="polaroid-photos">
+      <div class="pp" style="background-image:url('photos/IMG_2784.JPG')"></div>
+      <div class="pp" style="background-image:url('photos/IMG_2759.JPG')"></div>
+      <div class="pp" style="background-image:url('photos/IMG_2360.JPG')"></div>
+      <div class="pp" style="background-image:url('photos/IMG_2835.JPG')"></div>
+    </div>
+    <p class="polaroid-name">Nayene Espindola</p>
+    <div class="polaroid-stats">
+      <div class="pst"><span class="pst-label">Altura</span><span class="pst-val">1,62</span></div>
+      <div class="pst"><span class="pst-label">Manequim</span><span class="pst-val">38</span></div>
+      <div class="pst"><span class="pst-label">Sapato</span><span class="pst-val">36</span></div>
+      <div class="pst"><span class="pst-label">Busto</span><span class="pst-val">91</span></div>
+      <div class="pst"><span class="pst-label">Cintura</span><span class="pst-val">70</span></div>
+      <div class="pst"><span class="pst-label">Quadril</span><span class="pst-val">100</span></div>
+      <div class="pst"><span class="pst-label">Idade</span><span class="pst-val">24</span></div>
+    </div>
+  </div>
+  <button class="polaroid-dl" onclick="downloadPolaroid()">↓ Baixar Polaroid JPG</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Nayene Espindola — Todos os direitos reservados</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="lbOverlayClick(event)">
+  <button class="lb-close" onclick="lbClose()">×</button>
+  <button class="lb-arrow lb-prev" onclick="lbNav(-1, event)">&#8249;</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-arrow lb-next" onclick="lbNav(1, event)">&#8250;</button>
+</div>
+
+<script>
+  var lbPhotos = [];
+  var lbIdx    = 0;
+
+  function lbOpen(src, photos) {
+    lbPhotos = photos.slice();
+    lbIdx    = lbPhotos.indexOf(src);
+    if (lbIdx < 0) { lbPhotos = [src]; lbIdx = 0; }
+    document.getElementById('lb-img').src = lbPhotos[lbIdx];
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function lbClose() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function lbOverlayClick(e) {
+    if (e.target === document.getElementById('lightbox')) lbClose();
+  }
+
+  function lbNav(dir, e) {
+    if (e) e.stopPropagation();
+    lbIdx = (lbIdx + dir + lbPhotos.length) % lbPhotos.length;
+    document.getElementById('lb-img').src = lbPhotos[lbIdx];
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (!document.getElementById('lightbox').classList.contains('open')) return;
+    if (e.key === 'ArrowRight') lbNav(1, null);
+    if (e.key === 'ArrowLeft')  lbNav(-1, null);
+    if (e.key === 'Escape')     lbClose();
+  });
+
+  document.querySelectorAll('.hero-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var src    = el.dataset.src;
+      var photos = Array.from(document.querySelectorAll('.hero-item')).map(function(h) { return h.dataset.src; });
+      lbOpen(src, photos);
+    });
+  });
+
+  document.querySelectorAll('.photo-item').forEach(function(el) {
+    el.addEventListener('click', function() {
+      var grid   = el.closest('.photo-grid');
+      var items  = Array.from(grid.querySelectorAll('.photo-item:not(.hidden)'));
+      var photos = items.map(function(i) { return i.querySelector('img').src; });
+      var src    = el.querySelector('img').src;
+      lbOpen(src, photos);
+    });
+  });
+
+  function filtrar(gridId, tipo, btn) {
+    var grid  = document.getElementById(gridId);
+    var items = grid.querySelectorAll('.photo-item');
+    items.forEach(function(item) {
+      if (tipo === 'todos' || item.dataset.tipo === tipo) {
+        item.classList.remove('hidden');
+      } else {
+        item.classList.add('hidden');
+      }
+    });
+    btn.closest('.filter-btns').querySelectorAll('.filter-btn').forEach(function(b) {
+      b.classList.remove('active');
+    });
+    btn.classList.add('active');
+  }
+</script>
+
+<nav id="ensaios-fixed-nav" aria-label="Navegação de ensaios">
+  <a href="#ensaio-01" class="efn-item"><div class="efn-dot">01</div><span class="efn-label">Book Vogue 1</span></a>
+  <a href="#ensaio-02" class="efn-item"><div class="efn-dot">02</div><span class="efn-label">Book Vogue 2</span></a>
+  <a href="#ensaio-03" class="efn-item"><div class="efn-dot">03</div><span class="efn-label">Ensaio Gestante</span></a>
+  <a href="#ensaio-06" class="efn-item"><div class="efn-dot">04</div><span class="efn-label">Drone Ilha</span></a>
+  <a href="#ensaio-04" class="efn-item"><div class="efn-dot">05</div><span class="efn-label">Ensaio Home</span></a>
+  <a href="#ensaio-05" class="efn-item"><div class="efn-dot">06</div><span class="efn-label">Cabo Frio - RJ</span></a>
+  <a href="#ensaio-07" class="efn-item"><div class="efn-dot">07</div><span class="efn-label">Arraial do Cabo</span></a>
+</nav>
+
+<button id="back-to-top" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+  // Ensaios fixed nav — show after hero
+  var efn = document.getElementById('ensaios-fixed-nav');
+  var efnTrigger = document.querySelector('.ensaios-nav');
+  var efnItems = efn.querySelectorAll('.efn-item');
+  var sections = Array.from(document.querySelectorAll('.ensaio'));
+
+  function onScroll() {
+    var triggerTop = efnTrigger.getBoundingClientRect().top;
+    if (triggerTop < window.innerHeight * 0.5) {
+      efn.classList.add('visible');
+    } else {
+      efn.classList.remove('visible');
+    }
+    var current = '';
+    sections.forEach(function(s) {
+      var rect = s.getBoundingClientRect();
+      if (rect.top <= window.innerHeight * 0.4) current = s.id;
+    });
+    efnItems.forEach(function(item) {
+      item.classList.toggle('active', item.getAttribute('href') === '#' + current);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Back to top
+  var btt = document.getElementById('back-to-top');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 400) btt.classList.add('visible');
+    else btt.classList.remove('visible');
+  });
+  btt.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+  function downloadPolaroid() {
+    var btn  = document.querySelector('.polaroid-dl');
+    var orig = btn.textContent;
+    btn.textContent = 'Gerando...';
+    btn.disabled = true;
+    var card = document.getElementById('polaroid-card');
+    html2canvas(card, {
+      useCORS: true,
+      scale: 2,
+      backgroundColor: '#ffffff',
+      logging: false
+    }).then(function(canvas) {
+      var link = document.createElement('a');
+      link.download = 'nayene-espindola-polaroid.jpg';
+      link.href = canvas.toDataURL('image/jpeg', 0.95);
+      link.click();
+      btn.textContent = orig;
+      btn.disabled = false;
+    }).catch(function() {
+      btn.textContent = orig;
+      btn.disabled = false;
+    });
+  }
+</script>
+</body>
+</html>
